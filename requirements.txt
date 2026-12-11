@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+sqlalchemy
+psycopg[binary]
+alembic
+pandas
+numpy
+scikit-learn
+ortools
+joblib
+PyJWT
+pwdlib[argon2]
+python-multipart
