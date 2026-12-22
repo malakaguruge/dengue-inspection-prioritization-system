@@ -58,6 +58,7 @@ class ForecastMetric(Base):
     )
 
     forecast_horizon_days: Mapped[int] = mapped_column(
+        Numeric(10, 0),
         nullable=False,
     )
 

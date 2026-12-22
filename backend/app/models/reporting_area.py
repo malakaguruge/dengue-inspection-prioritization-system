@@ -1,5 +1,3 @@
-
-import code
 from datetime import datetime
 
 from sqlalchemy import DateTime, ForeignKey, String, func

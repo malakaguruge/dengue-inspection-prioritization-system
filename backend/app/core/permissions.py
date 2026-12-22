@@ -1,1 +1,25 @@
-# TODO: Implement this module.
+from fastapi import Depends, HTTPException, status
+
+from app.authentication.dependencies import get_current_user
+from app.models import User
+
+
+def require_roles(*allowed_roles: str):
+    """
+    Allow access only to users whose role is in allowed_roles.
+    """
+
+    def role_checker(
+        current_user: User = Depends(get_current_user),
+    ) -> User:
+
+        if current_user.role not in allowed_roles:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="You do not have permission to access this resource",
+            )
+
+        return current_user
+
+    return role_checker
+#control which users can access particular API endpoints based on their roles

@@ -21,4 +21,5 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
-#This configuration loads your environment variables from the root .env, even when you run the backend from the backend directory.
+#This configuration loads environment variables from the root .env, 
+# even when you run the backend from the backend directory.
